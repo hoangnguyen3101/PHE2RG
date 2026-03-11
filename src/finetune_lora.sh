@@ -1,0 +1,35 @@
+export PYTHONPATH=$PYTHONPATH:/home/hoangnv/AICD_HA/SPINE/M3D
+
+/home/hoangnv/miniconda3/envs/spine/bin/deepspeed --master_port 29501 /home/hoangnv/AICD_HA/SPINE/src/custom_train.py \
+    --version v0 \
+    --model_name_or_path microsoft/Phi-3-mini-4k-instruct \
+    --model_type phi3 \
+    --lora_enable True \
+    --vision_tower vit3d \
+    --pretrain_mm_mlp_adapter /home/hoangnv/AICD_HA/SPINE/weights/mm_projector.bin \
+    --pretrain_vision_model /home/hoangnv/AICD_HA/SPINE/weights/pretrained_ViT.bin \
+    --data_root /home/hoangnv/AICD_HA/SPINE \
+    --amos_train_cap_data_path /home/hoangnv/AICD_HA/SPINE/dataset/Report/kfold_splits/S1_composite_images_notes_wavelet_gpt_kfold/fold_1_image/train.csv \
+    --amos_validation_cap_data_path /home/hoangnv/AICD_HA/SPINE/dataset/Report/kfold_splits/S1_composite_images_notes_wavelet_gpt_kfold/fold_1_image/val.csv \
+    --fp16 True \
+    --bf16 False \
+    --output_dir ./output/LaMed-finetune-S1_composite_images_notes_wavelet_gpt_fold-1 \
+    --num_train_epochs 2 \
+    --per_device_train_batch_size 2 \
+    --per_device_eval_batch_size 2 \
+    --gradient_accumulation_steps 1 \
+    --eval_strategy "steps" \
+    --eval_accumulation_steps 1 \
+    --eval_steps 0.1 \
+    --save_strategy "epoch" \
+    --save_steps 1 \
+    --save_total_limit 10 \
+    --learning_rate 5e-4 \
+    --weight_decay 0. \
+    --warmup_ratio 0.03 \
+    --lr_scheduler_type "cosine" \
+    --logging_steps 0.001 \
+    --gradient_checkpointing False \
+    --dataloader_pin_memory True \
+    --dataloader_num_workers 16 \
+    --report_to none

@@ -1,0 +1,8 @@
+dataset/
+weights/
+output/
+*_nii/
+*.bin
+*.pt
+__pycache__/
+.ipynb_checkpoints/
